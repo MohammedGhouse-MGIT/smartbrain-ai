@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10141d">
+  <title>SmartBrain AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="SmartBrain AI home"><span class="brand-mark">✳</span><span>smartbrain<span class="brand-ai">.ai</span></span></a>
+      <button class="new-chat" id="newChat"><span>＋</span> New conversation <kbd>⌘ K</kbd></button>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="tools-nav" aria-label="AI tools">
+        <button class="nav-item active" data-tool="chat"><span>◉</span> AI chat</button>
+        <button class="nav-item" data-tool="summarize"><span>▤</span> Summarize</button>
+        <button class="nav-item" data-tool="write"><span>✎</span> Writing assistant</button>
+        <button class="nav-item" data-tool="translate"><span>文</span> Translate</button>
+        <button class="nav-item" data-tool="code"><span>⌘</span> Code assistant</button>
+        <button class="nav-item" data-tool="ideas"><span>✧</span> Brainstorm</button>
+      </nav>
+      <div class="side-label recent-label">RECENT</div>
+      <div class="history" id="history"><div class="history-empty">Your conversations will appear here.</div></div>
+      <div class="sidebar-bottom"><div class="connection"><span class="status-dot" id="statusDot"></span><span id="connectionText">AI not configured</span></div><button class="settings-link" id="openSettings"><span>⚙</span> Settings</button><div class="user-card"><div class="avatar">S</div><div><strong>SmartBrain</strong><small>Personal workspace</small></div><span class="plan-tag">FREE</span></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="breadcrumbs">Workspace <span>/</span> <strong id="crumb">AI chat</strong></div><div class="top-actions"><span class="model-indicator"><i></i><span id="modelLabel">No model connected</span></span><button class="icon-btn" id="topSettings" aria-label="Settings">⚙</button></div></header>
+      <section class="content" id="content">
+        <div class="welcome" id="welcome">
+          <div class="welcome-badge"><span>✳</span> YOUR AI WORKSPACE</div>
+          <h1>Think bigger.<br><span>Get it done.</span></h1>
+          <p>Your all-in-one AI workspace for ideas, writing, learning, and building. What can I help you with?</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Explain a complex topic simply, with an example."><span class="suggestion-icon purple">◈</span><span><b>Learn something</b><small>Explain any topic simply</small></span><span class="arrow">↗</span></button>
+            <button class="suggestion" data-prompt="Help me write a clear, engaging first draft about: "><span class="suggestion-icon blue">✎</span><span><b>Write anything</b><small>Start a polished first draft</small></span><span class="arrow">↗</span></button>
+            <button class="suggestion" data-prompt="Help me brainstorm creative ideas for: "><span class="suggestion-icon amber">✧</span><span><b>Find new ideas</b><small>Brainstorm without limits</small></span><span class="arrow">↗</span></button>
+            <button class="suggestion" data-prompt="Help me solve this step by step: "><span class="suggestion-icon green">⌘</span><span><b>Solve a problem</b><small>Work through it together</small></span><span class="arrow">↗</span></button>
+          </div>
+          <div class="setup-hint" id="setupHint"><span>ⓘ</span> Connect an AI provider in <button id="hintSettings">Settings</button> to get started.</div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+      <footer class="composer-area"><div class="composer-wrap"><div class="tool-context" id="toolContext"></div><form id="chatForm" class="composer"><textarea id="promptInput" rows="1" placeholder="Message SmartBrain AI..." aria-label="Message SmartBrain AI"></textarea><div class="composer-controls"><div class="composer-left"><button type="button" class="attach-btn" id="attachButton" title="Attach a text file">＋</button><input type="file" id="fileInput" accept=".txt,.md,.csv,.json,.html,.js,.py,.css" hidden><span id="attachmentName"></span></div><div class="composer-right"><span class="enter-hint">Press Enter to send</span><button class="send-btn" id="sendButton" type="submit" aria-label="Send message">↑</button></div></div></form><div class="disclaimer">SmartBrain can make mistakes. Verify important information.</div></div></footer>
+    </main>
+  </div>
+  <dialog id="settingsDialog" class="settings-dialog"><form method="dialog" id="settingsForm"><div class="dialog-heading"><div><div class="eyebrow">PERSONALIZE YOUR WORKSPACE</div><h2>AI settings</h2></div><button class="close-btn" value="cancel" aria-label="Close">×</button></div><p class="dialog-intro">Connect an OpenAI-compatible provider to power chat, writing, summaries, translations, and code help. Your key stays in this browser.</p><label class="field-label" for="providerSelect">Provider</label><select id="providerSelect"><option value="openai">OpenAI</option><option value="custom">Custom OpenAI-compatible API</option></select><label class="field-label" for="baseUrl">API base URL</label><input id="baseUrl" type="url" placeholder="https://api.openai.com/v1"><label class="field-label" for="apiKey">API key</label><input id="apiKey" type="password" placeholder="sk-…" autocomplete="off"><div class="key-note">Stored locally in this browser only. Calls go directly from your browser to the selected provider.</div><label class="field-label" for="modelSelect">Model</label><div class="model-row"><select id="modelSelect"><option value="gpt-4o-mini">gpt-4o-mini</option><option value="gpt-4o">gpt-4o</option><option value="gpt-4.1-mini">gpt-4.1-mini</option><option value="custom">Enter a model name…</option></select><input id="customModel" type="text" placeholder="Model ID" hidden></div><div class="privacy-option"><input id="rememberKey" type="checkbox"><label for="rememberKey">Remember API key on this device</label></div><div class="settings-error" id="settingsError"></div><div class="dialog-actions"><button type="button" class="test-btn" id="testConnection">Test connection</button><span class="test-result" id="testResult"></span><button class="save-btn" id="saveSettings" value="save">Save settings</button></div><button type="button" class="clear-btn" id="clearSettings">Disconnect and clear saved settings</button></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
