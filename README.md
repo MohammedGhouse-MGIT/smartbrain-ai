@@ -6,17 +6,12 @@
 
 **Chat, write, translate, summarize, brainstorm, and build — with your AI provider of choice.**
 
-<p>
-  <img src="https://img.shields.io/badge/AI%20workspace-SmartBrain-8b78f5?style=for-the-badge&labelColor=171c27" alt="SmartBrain AI workspace">
-  <img src="https://img.shields.io/badge/Setup-no%20build%20required-65cda5?style=for-the-badge&labelColor=171c27" alt="No build required">
-  <img src="https://img.shields.io/badge/Interface-responsive-84aaff?style=for-the-badge&labelColor=171c27" alt="Responsive interface">
-</p>
+<img
+  src="https://github.com/MohammedGhouse-MGIT/smartbrain-ai/blob/main/smartbrain-preview.png?raw=true"
+  alt="SmartBrain AI preview"
+  width="100%"
+/>
 
-<br>
-
-![SmartBrain AI interface preview](assets/smartbrain-preview.png)
-
-<br>
 
 [Get started](#-get-started) · [Explore features](#-one-workspace-six-modes) · [Configure a provider](#-connect-your-ai-provider) · [Privacy](#-your-key-your-choice)
 
